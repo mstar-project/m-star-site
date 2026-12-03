@@ -410,7 +410,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="0.3.0" />
-    <meta name="docbuild:last-update" content="Dec 02, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 03, 2026"/>
   
     
     <script src="../../../../../_static/searchtools.js"></script>
@@ -608,7 +608,7 @@ window.runMermaid = runMermaid;</script>
 <li class="toctree-l3"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.accelerator_graph_backend.html">mstar.engine.accelerator_graph_backend</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.chunking.html">mstar.engine.chunking</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.fp32_precision.html">mstar.engine.fp32_precision</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.node_dtype.html">mstar.engine.node_dtype</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.precision.html">mstar.engine.precision</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.resources.html">mstar.engine.resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.resources.admission.html">mstar.engine.resources.admission</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../../../_autosummary/mstar.engine.resources.attn.html">mstar.engine.resources.attn</a></li>
@@ -1175,7 +1175,7 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># about a bf16 ulp from a float32 table. CUDA needs a rotary_dim that is a</span>
     <span class="c1"># multiple of 32 for a table with NeoX pairing, of 16 with GPT-J pairing</span>
     <span class="c1"># (`check_table_rotary_dim`). XPU rotates from a table in rope_dtype or the</span>
-    <span class="c1"># KV dtype and refuses any other value.</span>
+    <span class="c1"># nodes' dtype and refuses any other value.</span>
     <span class="n">rope_table_dtype</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">dtype</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="n">low_freq_factor</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -1326,7 +1326,7 @@ By M* Team
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 02, 2026.
+  Last updated on Dec 03, 2026.
   <br/>
 </p>
   </div>
