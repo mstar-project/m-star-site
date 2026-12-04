@@ -1,10 +1,9 @@
-name: Mirror site to m-star.org
+name: Mirror docs to m-star.org
 
-# Rebuilds this repo as a copy of the public M* site so it can be served at
-# m-star.org: the blog (mstar-project.github.io @ main) at the root, and the
-# docs (mstar @ gh-pages) under /mstar/. The two upstream repos stay the single
-# source of truth; this repo is generated. Reads the public sources without
-# auth and commits to itself with the built-in token (no secrets required).
+# Copies the Sphinx docs (mstar @ gh-pages) into /mstar/ so m-star.org serves
+# them. The rest of the site is edited in this repo. Reads the public docs
+# without auth and commits to itself with the built-in token (no secrets
+# required).
 
 on:
   schedule:
@@ -25,23 +24,12 @@ jobs:
       - name: Check out this repo
         uses: actions/checkout@v4
 
-      - name: Fetch upstream sources
-        run: |
-          git clone --depth 1 https://github.com/mstar-project/mstar-project.github.io.git /tmp/blog
-          git clone --depth 1 --branch gh-pages https://github.com/mstar-project/mstar.git /tmp/docs
+      - name: Fetch the docs
+        run: git clone --depth 1 --branch gh-pages https://github.com/mstar-project/mstar.git /tmp/docs
 
-      - name: Sync blog -> root and docs -> /mstar
+      - name: Sync docs -> /mstar
         run: |
-          # Blog at the root. --delete keeps the root in lockstep with upstream,
-          # while the excludes protect this repo's own files and the docs folder.
-          rsync -a --delete \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='CNAME' \
-            --exclude='README.md' \
-            --exclude='mstar/' \
-            /tmp/blog/ ./
-          # Docs under /mstar (mirror exactly; drop any stray CNAME).
+          # Mirror exactly; drop any stray CNAME.
           mkdir -p ./mstar
           rsync -a --delete \
             --exclude='.git/' \
@@ -56,6 +44,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to mirror."
           else
-            git commit -m "mirror: sync blog + docs"
+            git commit -m "mirror: sync docs"
             git push
           fi
