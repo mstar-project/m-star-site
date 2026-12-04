@@ -5,8 +5,25 @@
  */
 (function () {
   var NEW_ORIGIN = "https://m-star.org";
-  var DELAY_SECONDS = 5;
-  var target = NEW_ORIGIN + location.pathname + location.search + location.hash;
+  var DOCS_ORIGIN = "https://docs.m-star.org";
+  var DELAY_SECONDS = 10;
+  // Old Sphinx doc pages that exist on docs.m-star.org under the same name
+  // (without .html). Every other /mstar/ page goes to the docs home page.
+  var DOCS_PAGES = ["adding_models", "api", "architecture", "asr", "clients",
+    "environment_variables", "evaluation", "installation", "metrics", "models",
+    "quickstart", "serving"];
+
+  var path = location.pathname;
+  var isDocs = path === "/mstar" || path.indexOf("/mstar/") === 0;
+  var target, label;
+  if (isDocs) {
+    var slug = path.replace(/^\/mstar\/?/, "").replace(/\.html$/, "");
+    target = DOCS_ORIGIN + "/" + (DOCS_PAGES.indexOf(slug) !== -1 ? slug : "");
+    label = "docs.m-star.org";
+  } else {
+    target = NEW_ORIGIN + path + location.search + location.hash;
+    label = "m-star.org";
+  }
 
   function show() {
     var bar = document.createElement("div");
@@ -14,15 +31,17 @@
     bar.setAttribute("role", "alert");
     bar.style.cssText = [
       "position:sticky", "top:0", "z-index:2147483647", "margin:0",
-      "padding:12px 16px", "background:#8c1515", "color:#fff",
+      "padding:12px 16px", "background:#fff", "color:#111",
       "font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif",
-      "text-align:center", "box-shadow:0 2px 6px rgba(0,0,0,.25)"
+      "text-align:center", "border-bottom:1px solid #111",
+      "box-shadow:0 2px 6px rgba(0,0,0,.08)"
     ].join(";");
 
-    var linkStyle = "color:#fff;font-weight:600;text-decoration:underline;margin:0 6px";
+    var linkStyle = "color:#111;font-weight:600;text-decoration:underline;margin:0 6px";
     bar.innerHTML =
       "<strong>This site has moved.</strong> mstar.stanford.edu is deprecated and no longer updated. " +
-      "The M* site now lives at <a style=\"" + linkStyle + "\" href=\"" + target + "\">m-star.org</a>. " +
+      (isDocs ? "The M* docs now live at " : "The M* site now lives at ") +
+      "<a style=\"" + linkStyle + "\" href=\"" + target + "\">" + label + "</a>. " +
       "<span id=\"mstar-deprecation-status\">Redirecting in <span id=\"mstar-deprecation-count\">" +
       DELAY_SECONDS + "</span>s…</span> " +
       "<a href=\"#\" id=\"mstar-deprecation-stay\" style=\"" + linkStyle + "\">Stay on old site</a>";

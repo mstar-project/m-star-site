@@ -11,11 +11,13 @@ Edit content in those repos, not here.
 
 ## What this repo does now
 
-Every page here carries a deprecation notice that points visitors to the same
-path on m-star.org:
+Every page here carries a deprecation notice that points visitors to the live
+site: blog pages go to the same path on m-star.org, and docs pages under
+`/mstar/` go to https://docs.m-star.org/ (the matching page where one exists,
+e.g. `/mstar/quickstart.html` → `/quickstart`, otherwise the docs home page):
 
 - a `<link rel="canonical">` to the m-star.org URL, so search engines move ranking there;
-- `deprecation.js`, which shows a banner and redirects after 5 seconds (visitors can
+- `deprecation.js`, which shows a banner and redirects after 10 seconds (visitors can
   click *Stay on old site* to cancel);
 - a `<noscript>` meta refresh that does the same redirect without JavaScript.
 
