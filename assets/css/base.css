@@ -49,6 +49,9 @@ strong { color: var(--heading); font-weight: 700; }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .brand { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; color: var(--heading); letter-spacing: -.01em; }
 .brand .star { color: var(--accent); }
+.brand img { display: block; height: 28px; width: auto; }
+.brand .logo-dark, html[data-theme="bold"] .brand .logo-light { display: none; }
+html[data-theme="bold"] .brand .logo-dark { display: block; }
 .topnav { display: flex; gap: 18px; align-items: center; }
 .topnav a { color: var(--muted); font-size: .95rem; font-weight: 600; }
 .topnav a:hover { color: var(--heading); text-decoration: none; }
