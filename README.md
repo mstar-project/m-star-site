@@ -1,16 +1,34 @@
 # m-star-site
 
-Auto-generated mirror of the M\* website, served at **https://m-star.org/**.
+**Frozen, deprecated** copy of the M\* website, served at **https://mstar.stanford.edu/**.
 
-**Do not edit this repo by hand.** It is rebuilt by the *Mirror site to m-star.org*
-workflow from two upstream sources:
+The live site is **https://m-star.org/**, served directly from the upstream repos:
 
-- **Blog** — [`mstar-project/mstar-project.github.io`](https://github.com/mstar-project/mstar-project.github.io) (`main`) → served at the root (`/`)
-- **Docs** — [`mstar-project/mstar`](https://github.com/mstar-project/mstar) (`gh-pages`) → served under `/mstar/`
+- **Blog** — [`mstar-project/mstar-project.github.io`](https://github.com/mstar-project/mstar-project.github.io) (`main`) → `/`
+- **Docs** — [`mstar-project/mstar`](https://github.com/mstar-project/mstar) (`gh-pages`) → `/mstar/`
 
-Edit content in those repos. The mirror refreshes hourly; for an immediate sync,
-run the workflow manually (**Actions → Mirror site to m-star.org → Run workflow**).
+Edit content in those repos, not here.
 
-The same content is served at https://mstar.stanford.edu/ directly from the upstream
-repos. This repo exists only to serve the second domain (`m-star.org`); its `CNAME`
-is therefore `m-star.org` and is preserved across mirror runs.
+## What this repo does now
+
+Every page here carries a deprecation notice that points visitors to the live
+site: blog pages go to the same path on m-star.org, and docs pages under
+`/mstar/` go to https://docs.m-star.org/ (the matching page where one exists,
+e.g. `/mstar/quickstart.html` → `/quickstart`, otherwise the docs home page):
+
+- a `<link rel="canonical">` to the m-star.org URL, so search engines move ranking there;
+- `deprecation.js`, which shows a banner and redirects after 10 seconds (visitors can
+  click *Stay on old site* to cancel);
+- a `<noscript>` meta refresh that does the same redirect without JavaScript.
+
+GitHub Pages cannot send HTTP redirects or custom headers, so these in-page
+mechanisms stand in for a 301.
+
+`CNAME` is `mstar.stanford.edu`.
+
+## The old mirror workflow
+
+`.github/workflows/mirror.yml` (*Mirror site (DEPRECATED)*) used to re-sync this
+repo from upstream every hour. Its schedule has been removed and it is kept only
+for reference. Running it manually requires typing a confirmation phrase,
+because a sync **erases the deprecation notice** from every page.

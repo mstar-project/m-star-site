@@ -1,15 +1,26 @@
-name: Mirror site to m-star.org
+name: Mirror site (DEPRECATED)
 
-# Rebuilds this repo as a copy of the public M* site so it can be served at
-# m-star.org: the blog (mstar-project.github.io @ main) at the root, and the
-# docs (mstar @ gh-pages) under /mstar/. The two upstream repos stay the single
-# source of truth; this repo is generated. Reads the public sources without
-# auth and commits to itself with the built-in token (no secrets required).
+# DEPRECATED — kept for reference only. This repo is now the FROZEN copy of the
+# M* site served at mstar.stanford.edu; the live site is m-star.org, served
+# directly from the upstream repos.
+#
+# The hourly schedule has been removed. Running this manually re-syncs from
+# upstream and WILL ERASE the deprecation notice (the canonical links, refresh
+# tags and <script src="/deprecation.js"> injected into every page). It
+# therefore requires typing a confirmation phrase.
+#
+# Original behaviour: rebuilds this repo as a copy of the public M* site: the
+# blog (mstar-project.github.io @ main) at the root, and the docs
+# (mstar @ gh-pages) under /mstar/. Reads the public sources without auth and
+# commits to itself with the built-in token (no secrets required).
 
 on:
-  schedule:
-    - cron: "17 * * * *"   # hourly; run the workflow manually for an instant sync
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "erase deprecation notice" to run the deprecated mirror anyway'
+        required: true
+        default: ""
 
 permissions:
   contents: write
@@ -20,6 +31,7 @@ concurrency:
 
 jobs:
   mirror:
+    if: ${{ github.event.inputs.confirm == 'erase deprecation notice' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out this repo
@@ -39,6 +51,7 @@ jobs:
             --exclude='.github/' \
             --exclude='CNAME' \
             --exclude='README.md' \
+            --exclude='deprecation.js' \
             --exclude='mstar/' \
             /tmp/blog/ ./
           # Docs under /mstar (mirror exactly; drop any stray CNAME).
