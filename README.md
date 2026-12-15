@@ -1,34 +1,32 @@
 # m-star-site
 
-**Frozen, deprecated** copy of the M\* website, served at **https://mstar.stanford.edu/**.
+GitHub Pages serves redirects for **https://mstar.stanford.edu/** from `main`.
 
-The live site is **https://m-star.org/**, served directly from the upstream repos:
+## Redirects
 
-- **Blog** — [`mstar-project/mstar-project.github.io`](https://github.com/mstar-project/mstar-project.github.io) (`main`) → `/`
-- **Docs** — [`mstar-project/mstar`](https://github.com/mstar-project/mstar) (`gh-pages`) → `/mstar/`
+- The landing page redirects to https://m-star.org/ using `location.replace`
+  to preserve the path, query string and fragment. With JavaScript disabled,
+  a zero-second meta refresh sends visitors to the site root.
+- Pages under `/mstar/` use a zero-second meta refresh. Twelve pages have
+  matching destinations. For example, `/mstar/quickstart.html` redirects to
+  https://docs.m-star.org/quickstart. The rest go to https://docs.m-star.org/.
 
-Edit content in those repos, not here.
+GitHub Pages can't issue HTTP 301 redirects for these pages. Each HTML page
+declares its destination as the canonical URL and shows a **Continue to M\***
+link after two seconds if the browser stays on the page.
 
-## What this repo does now
+We keep `deprecation.js` so browsers with cached copies of the old HTML
+can still redirect. The new pages have no external dependencies.
 
-Every page here carries a deprecation notice that points visitors to the live
-site: blog pages go to the same path on m-star.org, and docs pages under
-`/mstar/` go to https://docs.m-star.org/ (the matching page where one exists,
-e.g. `/mstar/quickstart.html` → `/quickstart`, otherwise the docs home page):
+## Editing the live site
 
-- a `<link rel="canonical">` to the m-star.org URL, so search engines move ranking there;
-- `deprecation.js`, which shows a banner and redirects after 10 seconds (visitors can
-  click *Stay on old site* to cancel);
-- a `<noscript>` meta refresh that does the same redirect without JavaScript.
-
-GitHub Pages cannot send HTTP redirects or custom headers, so these in-page
-mechanisms stand in for a 301.
-
-`CNAME` is `mstar.stanford.edu`.
+Make content changes in the upstream repositories for the
+[landing page](https://github.com/mstar-project/mstar-project.github.io) and
+[docs](https://github.com/mstar-project/mstar). The editing instructions in
+`CONTRIBUTING.md` apply to the upstream blog. Git history retains the old HTML.
 
 ## The old mirror workflow
 
-`.github/workflows/mirror.yml` (*Mirror site (DEPRECATED)*) used to re-sync this
-repo from upstream every hour. Its schedule has been removed and it is kept only
-for reference. Running it manually requires typing a confirmation phrase,
-because a sync **erases the deprecation notice** from every page.
+`.github/workflows/mirror.yml` no longer runs on a schedule. Running it
+manually requires a confirmation phrase because it **overwrites the redirect
+pages** with the upstream blog and docs.

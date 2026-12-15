@@ -1,13 +1,8 @@
 name: Mirror site (DEPRECATED)
 
-# DEPRECATED — kept for reference only. This repo is now the FROZEN copy of the
-# M* site served at mstar.stanford.edu; the live site is m-star.org, served
-# directly from the upstream repos.
-#
-# The hourly schedule has been removed. Running this manually re-syncs from
-# upstream and WILL ERASE the deprecation notice (the canonical links, refresh
-# tags and <script src="/deprecation.js"> injected into every page). It
-# therefore requires typing a confirmation phrase.
+# DEPRECATED — kept for reference only. The hourly schedule has been removed.
+# Running this manually overwrites the redirect pages at mstar.stanford.edu
+# with the upstream blog and docs, so it requires a confirmation phrase.
 #
 # Original behaviour: rebuilds this repo as a copy of the public M* site: the
 # blog (mstar-project.github.io @ main) at the root, and the docs
