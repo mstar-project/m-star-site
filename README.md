@@ -1,34 +1,18 @@
 # m-star-site
 
-**Frozen, deprecated** copy of the M\* website, served at **https://mstar.stanford.edu/**.
+Redirects **https://mstar.stanford.edu/** directly to **https://m-star.org/**.
 
-The live site is **https://m-star.org/**, served directly from the upstream repos:
+The live M\* site and documentation are maintained in:
 
-- **Blog** — [`mstar-project/mstar-project.github.io`](https://github.com/mstar-project/mstar-project.github.io) (`main`) → `/`
-- **Docs** — [`mstar-project/mstar`](https://github.com/mstar-project/mstar) (`gh-pages`) → `/mstar/`
+- **Website & blog:** [`mstar-project/mstar-project.github.io`](https://github.com/mstar-project/mstar-project.github.io) → https://m-star.org/
+- **Documentation:** [`mstar-project/mstar`](https://github.com/mstar-project/mstar) → https://docs.m-star.org/
 
-Edit content in those repos, not here.
+## How this works
 
-## What this repo does now
+- `index.html` and `404.html` redirect every path, query string, and hash on `mstar.stanford.edu` immediately to the same URL on `https://m-star.org` (which in turn forwards legacy `/mstar/*` docs links to `https://docs.m-star.org`).
+- `index.html` preserves OpenGraph/Twitter metadata, the canonical link, and the Google Search Console verification tag.
+- `deprecation.js` is kept as an immediate redirect for browsers with cached HTML from the previous site.
+- `mstar.pdf` is kept so direct non-browser PDF links continue to resolve.
+- The pre-cleanup snapshot of the old site is preserved at the git tag `archive-old-site`.
 
-Every page here carries a deprecation notice that points visitors to the live
-site: blog pages go to the same path on m-star.org, and docs pages under
-`/mstar/` go to https://docs.m-star.org/ (the matching page where one exists,
-e.g. `/mstar/quickstart.html` → `/quickstart`, otherwise the docs home page):
-
-- a `<link rel="canonical">` to the m-star.org URL, so search engines move ranking there;
-- `deprecation.js`, which shows a banner and redirects after 10 seconds (visitors can
-  click *Stay on old site* to cancel);
-- a `<noscript>` meta refresh that does the same redirect without JavaScript.
-
-GitHub Pages cannot send HTTP redirects or custom headers, so these in-page
-mechanisms stand in for a 301.
-
-`CNAME` is `mstar.stanford.edu`.
-
-## The old mirror workflow
-
-`.github/workflows/mirror.yml` (*Mirror site (DEPRECATED)*) used to re-sync this
-repo from upstream every hour. Its schedule has been removed and it is kept only
-for reference. Running it manually requires typing a confirmation phrase,
-because a sync **erases the deprecation notice** from every page.
+Keep this repository **public** with `CNAME` (`mstar.stanford.edu`) intact so GitHub Pages continues serving the redirect and renewing HTTPS certificates (this continues working even if the repository is archived).
